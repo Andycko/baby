@@ -1,4 +1,9 @@
-  .card { padding-top: calc(var(--u) * 30); }
+  .card { padding-top: calc(var(--u) * 22); }
+  /* clouds ride along with the BABY blocks, so the blocks always sit just under them */
+  .head { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; }
+  .head .blocks { position: relative; z-index: 1; }
+  .head .cloud.left  { top: calc(var(--u) * -17); left: calc(var(--u) * -9); }
+  .head .cloud.right { top: calc(var(--u) * -20); right: calc(var(--u) * -9); left: auto; }
   .title { margin-bottom: calc(var(--u) * 4); }
 
   .rules {
@@ -132,7 +137,6 @@
   /* ---------- longer words (Slovak) ---------- */
   .title.stacked { flex-direction: column; align-items: center; gap: 0; margin-bottom: calc(var(--u) * 3); }
   .title.stacked .boy, .title.stacked .girl { font-size: calc(var(--u) * 10.5); }
-  .title.stacked .or { transform: none; margin: calc(var(--u) * .6) 0 calc(var(--u) * .6); font-size: calc(var(--u) * 4.4); }
-  .card:has(.title.stacked) { padding-top: calc(var(--u) * 27); }
-  .tile .word.long { font-size: calc(var(--u) * 2.9); }
+  .title.stacked .or { transform: none; margin: calc(var(--u) * 1.6) 0 calc(var(--u) * -.65); font-size: calc(var(--u) * 4.4); }
+    .tile .word.long { font-size: calc(var(--u) * 2.9); }
   .result .big.long { font-size: calc(var(--u) * 9.4); white-space: nowrap; }
