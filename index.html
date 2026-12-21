@@ -5,143 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Baby — Boy or Girl? Scratch to reveal</title>
 <meta name="description" content="Scratch to find out: boy or girl?">
-<meta name="theme-color" content="#fbe9ee">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Montserrat:ital,wght@0,500;0,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
 <style>
-  :root {
-    --card-w: min(100vw, 460px);
-    --u: calc(var(--card-w) / 100);           /* 1% of card width */
-    --blue: #8ccfdc;
-    --blue-dark: #5aa9bb;
-    --pink: #f0a9bb;
-    --pink-dark: #cf7d93;
-    --ink: #111;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
-  body {
-    font-family: "Montserrat", system-ui, sans-serif;
-    color: var(--ink);
-    background:
-      radial-gradient(1200px 700px at 15% 10%, #fde3ea 0%, transparent 60%),
-      radial-gradient(900px 600px at 90% 90%, #e2f2f6 0%, transparent 60%),
-      #f8e6ec;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 100dvh;
-    -webkit-tap-highlight-color: transparent;
-    overflow-x: hidden;
-  }
-
-  /* ---------- the card ---------- */
-  .card {
-    position: relative;
-    width: var(--card-w);
-    min-height: 100dvh;
-    background:
-      radial-gradient(120% 60% at 50% 0%, #ffffff 0%, #fbfcfd 60%, #f3f6f8 100%);
-    overflow: hidden;
-    padding: calc(var(--u) * 36) calc(var(--u) * 5) calc(var(--u) * 12);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-  @media (min-width: 600px) and (min-height: 700px) {
-    :root { --card-w: min(460px, calc((100dvh - 64px) * 0.49)); }
-    .card {
-      min-height: 0;
-      aspect-ratio: 9 / 18.5;
-      border-radius: calc(var(--u) * 11);
-      box-shadow:
-        0 0 0 calc(var(--u) * 2.6) #1b1b1d,
-        0 0 0 calc(var(--u) * 3) #3a3a3e,
-        0 30px 80px rgba(120, 60, 80, .35);
-      margin: 32px 0;
-    }
-    .card::before {               /* phone notch */
-      content: "";
-      position: absolute; z-index: 20;
-      top: 0; left: 50%;
-      transform: translateX(-50%);
-      width: 48%; height: calc(var(--u) * 7);
-      background: #1b1b1d;
-      border-radius: 0 0 calc(var(--u) * 5) calc(var(--u) * 5);
-    }
-  }
-
-  /* ---------- clouds ---------- */
-  .cloud { position: absolute; pointer-events: none; overflow: visible; }
-  .cloud.left  { top: calc(var(--u) * 12); left: calc(var(--u) * -4); width: calc(var(--u) * 36); }
-  .cloud.right { top: calc(var(--u) * 9); right: calc(var(--u) * -4); width: calc(var(--u) * 40); }
-
-  /* ---------- BABY blocks ---------- */
-  .blocks {
-    display: flex;
-    gap: calc(var(--u) * 1.6);
-    margin-bottom: calc(var(--u) * 3);
-  }
-  .block {
-    --c: var(--pink);
-    width: calc(var(--u) * 10.5);
-    height: calc(var(--u) * 10.5);
-    border-radius: calc(var(--u) * 2.2);
-    border: calc(var(--u) * 1.1) solid var(--c);
-    background: color-mix(in srgb, var(--c) 18%, #fff);
-    box-shadow: inset 0 0 0 calc(var(--u) * .5) #fff, 0 calc(var(--u) * .8) calc(var(--u) * 1.4) rgba(0,0,0,.08);
-    display: grid; place-items: center;
-    font-family: "Lilita One", sans-serif;
-    font-size: calc(var(--u) * 7);
-    color: #fff;
-    -webkit-text-stroke: calc(var(--u) * .45) var(--c);
-    paint-order: stroke fill;
-    line-height: 1;
-  }
-  .block:nth-child(1) { --c: #ee9fb3; transform: translateY(calc(var(--u) * 2.2)) rotate(-9deg); }
-  .block:nth-child(2) { --c: #8fd0d4; transform: translateY(calc(var(--u) * 4))   rotate(-4deg); }
-  .block:nth-child(3) { --c: #f3b7c3; transform: translateY(calc(var(--u) * -.4)) rotate(-6deg); }
-  .block:nth-child(4) { --c: #7cc6d8; transform: translateY(calc(var(--u) * 1.4)) rotate(5deg); }
-
-  /* ---------- BOY or GIRL ---------- */
-  .title {
-    display: flex; align-items: baseline; justify-content: center;
-    gap: calc(var(--u) * 3);
-    font-family: "Lilita One", sans-serif;
-    line-height: 1;
-    margin-bottom: calc(var(--u) * 6);
-  }
-  .title .boy, .title .girl {
-    font-size: calc(var(--u) * 17);
-    letter-spacing: calc(var(--u) * .2);
-  }
-  .title .boy {
-    color: #bfe6ee;
-    text-shadow:
-      calc(var(--u) * .3) calc(var(--u) * .3) 0 #a6dae5,
-      calc(var(--u) * .6) calc(var(--u) * .6) 0 #93cfdc,
-      calc(var(--u) * .9) calc(var(--u) * .9) 0 #84c5d4,
-      calc(var(--u) * 1.2) calc(var(--u) * 1.2) 0 #77bccd,
-      calc(var(--u) * 1.5) calc(var(--u) * 1.6) calc(var(--u) * 1.6) rgba(70,140,160,.35);
-  }
-  .title .girl {
-    color: #f6d3dc;
-    text-shadow:
-      calc(var(--u) * .3) calc(var(--u) * .3) 0 #f1bccb,
-      calc(var(--u) * .6) calc(var(--u) * .6) 0 #eaaabd,
-      calc(var(--u) * .9) calc(var(--u) * .9) 0 #e39ab0,
-      calc(var(--u) * 1.2) calc(var(--u) * 1.2) 0 #dc8ca5,
-      calc(var(--u) * 1.5) calc(var(--u) * 1.6) calc(var(--u) * 1.6) rgba(190,90,120,.3);
-  }
-  .title .or {
-    font-family: "Montserrat", sans-serif;
-    font-style: italic; font-weight: 700;
-    font-size: calc(var(--u) * 6.4);
-    transform: translateY(calc(var(--u) * -2));
-  }
-
   /* ---------- rows ---------- */
   .row {
     width: 100%;
@@ -193,9 +62,6 @@
   .row.r1 .medal { transform: translateX(calc(var(--u) * -1)); }
   .row.r2 .medal { transform: translateX(calc(var(--u) * 1)); }
 
-  /* ---------- confetti ---------- */
-  #confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 50; }
-
   @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
   .medal.done svg.art .reveal { transform-origin: 130px 145px; animation: pop .6s ease; }
   @keyframes wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
@@ -218,13 +84,13 @@
   <section class="row r1">
     <svg class="lamb" data-art="lamb" data-palette="blue" viewBox="0 0 200 190" aria-hidden="true"></svg>
 
-    <div class="medal right-one" data-reveal="boy">
+    <div class="medal scratch" data-reveal="boy">
       <svg class="art" viewBox="0 0 260 260" aria-hidden="true">
         <defs>
           <path id="arcA" d="M 22 177 A 112 112 0 1 1 238 177"/>
         </defs>
         <text class="curve"><textPath href="#arcA" startOffset="50%" text-anchor="middle">IF YOU THINK IT'S A BOY...</textPath></text>
-        <g class="reveal">
+        <g class="reveal under">
           <use href="#ringBlue"/>
           <text x="130" y="143" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="40" fill="#4f9fb2">IT'S A</text>
           <text x="130" y="186" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="44" fill="#4f9fb2">BOY!</text>
@@ -237,13 +103,13 @@
 
   <!-- Row 2: GIRL medallion + lamb on pink cloud -->
   <section class="row r2">
-    <div class="medal wrong" data-reveal="wrong">
+    <div class="medal scratch wrong" data-reveal="wrong">
       <svg class="art" viewBox="0 0 260 260" aria-hidden="true">
         <defs>
           <path id="arcB" d="M 22 177 A 112 112 0 1 1 238 177"/>
         </defs>
         <text class="curve"><textPath href="#arcB" startOffset="50%" text-anchor="middle">IF YOU THINK IT'S A GIRL...</textPath></text>
-        <g class="reveal">
+        <g class="reveal under">
           <use href="#ringPink"/>
           <text x="130" y="161" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="38" fill="#c97b90">WRONG</text>
         </g>
@@ -299,276 +165,18 @@
   <canvas id="confetti"></canvas>
 </main>
 
+<script src="assets/art.js"></script>
+<script src="assets/scratch.js"></script>
 <script>
-/* ---------- illustrations (lambs & clouds), drawn as SVG ---------- */
-const NS = 'http://www.w3.org/2000/svg';
-let uid = 0;
-function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
-
-const PALETTES = {
-  sky:     ['#eef9fb', '#c4e5ee', '#94cbd9'],
-  blue:    ['#eaf6f9', '#b9deea', '#8fc6d6'],
-  pink:    ['#fdf0f3', '#f4cad5', '#e6a5b8'],
-  rainbow: ['#fff3c9', '#fcd3c0', '#f3b3c8'],
-};
-
-function cloud(x, y, w, h, palette, seed) {
-  const id = 'c' + (++uid), r = rng(seed), [c0, c1, c2] = PALETTES[palette];
-  const puffs = [[.15,.64,.17],[.31,.48,.24],[.51,.37,.3],[.71,.47,.25],[.86,.63,.17]];
-  const P = puffs.map(([px, py, pr]) => [x + px * w, y + py * h, pr * h * 1.15 * (.94 + r() * .12)]);
-  const horiz = palette === 'rainbow';
-  const shape = P.map(([cx, cy, pr]) => `<circle cx="${cx}" cy="${cy}" r="${pr}"/>`).join('') +
-    `<rect x="${x + .05 * w}" y="${y + .5 * h}" width="${.9 * w}" height="${.42 * h}" rx="${.21 * h}"/>`;
-  return `<defs>
-    <linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${horiz ? x : 0}" y1="${horiz ? y + h : y}" x2="${horiz ? x + w : 0}" y2="${horiz ? y : y + h}">
-      <stop offset="0" stop-color="${c0}"/><stop offset=".55" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/>
-    </linearGradient>
-    <radialGradient id="${id}h" gradientUnits="userSpaceOnUse" cx="${x + .42 * w}" cy="${y + .3 * h}" r="${.42 * w}">
-      <stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="${id}f" x="-20%" y="-40%" width="140%" height="180%">
-      <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="${seed}"/>
-      <feDisplacementMap in="SourceGraphic" scale="4"/>
-      <feGaussianBlur stdDeviation="1"/>
-    </filter></defs>
-  <g filter="url(#${id}f)">
-    <g fill="url(#${id}g)">${shape}</g>
-    <g fill="url(#${id}h)">${shape}</g>
-    <g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="${h * .03}">
-      ${P.slice(1, 4).map(([cx, cy, pr]) => `<path d="M${cx - pr * .7} ${cy - pr * .2} a${pr * .75} ${pr * .75} 0 0 1 ${pr * .9} -${pr * .55}"/>`).join('')}
-    </g>
-  </g>`;
-}
-
-/* a fluffy wool patch: scalloped outline of little curls around an ellipse */
-function wool(cx, cy, rx, ry, cr, seed, curls = true) {
-  const r = rng(seed);
-  const per = Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry)));
-  const n = Math.max(6, Math.round(per / (cr * 1.25)));
-  let bumps = '', inner = '';
-  for (let i = 0; i < n; i++) {
-    const a = i / n * Math.PI * 2 + r() * .1;
-    bumps += `<circle cx="${(cx + rx * Math.cos(a)).toFixed(1)}" cy="${(cy + ry * Math.sin(a)).toFixed(1)}" r="${(cr * (.85 + r() * .3)).toFixed(1)}"/>`;
+/* page wiring */
+document.querySelectorAll('.medal').forEach(m => setupScratch(m, {
+  shape: 'circle',
+  onReveal(el, canvas) {
+    const boy = el.dataset.reveal === 'boy';
+    if (navigator.vibrate) navigator.vibrate(boy ? [40, 60, 40] : 60);
+    if (boy) confetti(canvas);
   }
-  if (curls) for (let i = 0; i < Math.round(rx * ry / 120); i++) {
-    const a = r() * Math.PI * 2, d = Math.sqrt(r()) * .7;
-    const x = cx + Math.cos(a) * rx * d, y = cy + Math.sin(a) * ry * d, k = cr * (.45 + r() * .3);
-    inner += `<path d="M${(x - k).toFixed(1)} ${y.toFixed(1)} a${k.toFixed(1)} ${k.toFixed(1)} 0 0 1 ${(2 * k).toFixed(1)} 0"/>`;
-  }
-  return `<g fill="url(#woolBump)" stroke="#e6dcd3" stroke-width=".9">${bumps}</g>
-    <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#woolBody)"/>
-    <g fill="none" stroke="#e8ded6" stroke-width="1.1" stroke-linecap="round">${inner}</g>`;
-}
-
-function hoof(cx, cy, rx, ry, rot = 0) {
-  return `<g transform="rotate(${rot} ${cx} ${cy})">
-    <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#6a4c3b"/>
-    <ellipse cx="${cx - rx * .25}" cy="${cy - ry * .3}" rx="${rx * .45}" ry="${ry * .35}" fill="#8b6a56" opacity=".7"/>
-    <path d="M${cx} ${cy - ry * .2} v${ry * .9}" stroke="#4a3328" stroke-width="1"/></g>`;
-}
-
-function lamb(palette) {
-  return cloud(2, 112, 196, 80, palette, palette === 'blue' ? 21 : 37) + `
-  <ellipse cx="100" cy="158" rx="52" ry="7" fill="#7a6a66" opacity=".12"/>
-  <!-- back legs, pointing at us -->
-  ${wool(68, 150, 17, 11, 6, 3, false)}${wool(132, 150, 17, 11, 6, 4, false)}
-  ${hoof(55, 154, 7, 8, -10)}${hoof(145, 154, 7, 8, 10)}
-  <!-- body -->
-  ${wool(100, 117, 38, 33, 9, 7)}
-  <!-- front legs -->
-  <ellipse cx="81" cy="124" rx="9" ry="18" transform="rotate(8 81 124)" fill="url(#woolBody)" stroke="#e6dcd3"/>
-  <ellipse cx="119" cy="124" rx="9" ry="18" transform="rotate(-8 119 124)" fill="url(#woolBody)" stroke="#e6dcd3"/>
-  ${hoof(79, 142, 6, 5)}${hoof(121, 142, 6, 5)}
-  <!-- ears -->
-  <g transform="rotate(-18 70 66)"><ellipse cx="70" cy="66" rx="17" ry="8" fill="#f7eee9" stroke="#e8dad3"/>
-    <ellipse cx="68" cy="66.5" rx="11" ry="4.3" fill="#f2b8c4"/></g>
-  <g transform="rotate(18 130 66)"><ellipse cx="130" cy="66" rx="17" ry="8" fill="#f7eee9" stroke="#e8dad3"/>
-    <ellipse cx="132" cy="66.5" rx="11" ry="4.3" fill="#f2b8c4"/></g>
-  <!-- head -->
-  <ellipse cx="100" cy="70" rx="24" ry="22" fill="url(#faceG)" stroke="#eadbd3" stroke-width=".8"/>
-  <ellipse cx="100" cy="80" rx="13" ry="9" fill="#fffaf7" opacity=".9"/>
-  ${wool(100, 50, 15, 7, 6.5, 12, false)}
-  <!-- face -->
-  <ellipse cx="91" cy="69" rx="3" ry="3.6" fill="#3b2a24"/><ellipse cx="109" cy="69" rx="3" ry="3.6" fill="#3b2a24"/>
-  <circle cx="92" cy="67.6" r="1.1" fill="#fff"/><circle cx="110" cy="67.6" r="1.1" fill="#fff"/>
-  <ellipse cx="84" cy="77" rx="4.5" ry="2.6" fill="#f5b9c4" opacity=".75"/><ellipse cx="116" cy="77" rx="4.5" ry="2.6" fill="#f5b9c4" opacity=".75"/>
-  <path d="M96.5 77 q3.5 -1.5 7 0 q-1 3 -3.5 3.4 q-2.5 -.4 -3.5 -3.4z" fill="#e3a0ad"/>
-  <path d="M100 80.4 v2.2 M97 83.6 q3 2.2 6 0" stroke="#b9848b" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
-}
-
-document.querySelector('svg[width="0"] defs').insertAdjacentHTML('beforeend', `
-  <radialGradient id="woolBump" cx="35%" cy="30%" r="75%">
-    <stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f8f3ee"/><stop offset="1" stop-color="#e9dfd6"/>
-  </radialGradient>
-  <radialGradient id="woolBody" cx="42%" cy="35%" r="70%">
-    <stop offset="0" stop-color="#ffffff"/><stop offset=".75" stop-color="#faf6f2"/><stop offset="1" stop-color="#efe6de"/>
-  </radialGradient>
-  <radialGradient id="faceG" cx="45%" cy="40%" r="65%">
-    <stop offset="0" stop-color="#fffbf8"/><stop offset="1" stop-color="#f3e4dd"/>
-  </radialGradient>`);
-
-document.querySelectorAll('svg[data-art]').forEach((svg, i) => {
-  const pal = svg.dataset.palette;
-  svg.innerHTML = svg.dataset.art === 'lamb' ? lamb(pal) : cloud(4, 6, 192, 100, pal, 50 + i);
-});
-
-/* ---------- scratch-off ---------- */
-const DPR = Math.min(window.devicePixelRatio || 1, 2);
-
-function paintCoating(ctx, w, h) {
-  // silver base
-  const g = ctx.createLinearGradient(0, 0, w, h);
-  g.addColorStop(0, '#d9dde2'); g.addColorStop(.25, '#f4f5f7');
-  g.addColorStop(.5, '#c4c9cf'); g.addColorStop(.75, '#eef0f2'); g.addColorStop(1, '#b9bec5');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-  // holographic sheen
-  const holo = ctx.createLinearGradient(0, h, w, 0);
-  ['#ffd1dc', '#fff4c2', '#c9f5d9', '#c9e8ff', '#e3d1ff', '#ffd1dc'].forEach((c, i, a) => holo.addColorStop(i / (a.length - 1), c));
-  ctx.globalAlpha = .45; ctx.fillStyle = holo; ctx.fillRect(0, 0, w, h);
-  // diagonal shimmer bands
-  ctx.globalAlpha = .18; ctx.strokeStyle = '#fff'; ctx.lineWidth = w * .03;
-  for (let x = -h; x < w; x += w * .09) { ctx.beginPath(); ctx.moveTo(x, h); ctx.lineTo(x + h, 0); ctx.stroke(); }
-  // glitter speckles
-  ctx.globalAlpha = 1;
-  for (let i = 0; i < w * h / 90; i++) {
-    ctx.fillStyle = Math.random() < .5 ? 'rgba(255,255,255,.7)' : 'rgba(120,125,135,.25)';
-    ctx.fillRect(Math.random() * w, Math.random() * h, DPR, DPR);
-  }
-  // label
-  ctx.fillStyle = 'rgba(110,110,125,.55)';
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.font = `${Math.round(w * .11)}px "Lilita One", sans-serif`;
-  ctx.fillText('SCRATCH', w / 2, h / 2 - w * .06);
-  ctx.fillText('HERE', w / 2, h / 2 + w * .08);
-}
-
-function setupScratch(medal) {
-  const canvas = medal.querySelector('canvas');
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  let drawing = false, last = null, done = false, strokes = 0;
-
-  function size() {
-    if (done) return;
-    const r = canvas.getBoundingClientRect();
-    if (!r.width) return;
-    const w = Math.round(r.width * DPR), h = Math.round(r.height * DPR);
-    if (canvas.width === w && canvas.height === h) return;
-    // keep already scratched areas when resizing
-    let prev = null;
-    if (canvas.width) { prev = document.createElement('canvas'); prev.width = canvas.width; prev.height = canvas.height; prev.getContext('2d').drawImage(canvas, 0, 0); }
-    canvas.width = w; canvas.height = h;
-    ctx.globalCompositeOperation = 'source-over';
-    paintCoating(ctx, w, h);
-    if (prev) {
-      ctx.globalCompositeOperation = 'destination-in';
-      ctx.drawImage(prev, 0, 0, w, h);
-      ctx.globalCompositeOperation = 'source-over';
-    }
-  }
-
-  function pos(e) {
-    const r = canvas.getBoundingClientRect();
-    return { x: (e.clientX - r.left) * DPR, y: (e.clientY - r.top) * DPR };
-  }
-
-  function scratch(p) {
-    const brush = canvas.width * .11;
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.lineCap = ctx.lineJoin = 'round';
-    ctx.lineWidth = brush;
-    ctx.beginPath();
-    if (last) { ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); }
-    ctx.arc(p.x, p.y, brush / 2, 0, Math.PI * 2); ctx.fill();
-    last = p;
-    if (++strokes % 6 === 0) check();
-  }
-
-  function check() {
-    const { width: w, height: h } = canvas;
-    const data = ctx.getImageData(0, 0, w, h).data;
-    const cx = w / 2, cy = h / 2, R = w / 2, step = Math.max(2, Math.round(w / 60));
-    let total = 0, clear = 0;
-    for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) {
-      if ((x - cx) ** 2 + (y - cy) ** 2 > R * R) continue;
-      total++;
-      if (data[(y * w + x) * 4 + 3] < 40) clear++;
-    }
-    if (total && clear / total > .55) reveal();
-  }
-
-  function reveal() {
-    if (done) return;
-    done = true; drawing = false;
-    medal.classList.add('done');
-    if (navigator.vibrate) navigator.vibrate(medal.dataset.reveal === 'boy' ? [40, 60, 40] : 60);
-    if (medal.dataset.reveal === 'boy') confetti(canvas);
-  }
-
-  medal.addEventListener('pointerdown', e => {
-    if (done) return;
-    drawing = true; last = null;
-    medal.setPointerCapture(e.pointerId);
-    scratch(pos(e));
-  });
-  medal.addEventListener('pointermove', e => {
-    if (!drawing) return;
-    (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(ev => scratch(pos(ev)));
-  });
-  const stop = () => { if (drawing) { drawing = false; last = null; check(); } };
-  medal.addEventListener('pointerup', stop);
-  medal.addEventListener('pointercancel', stop);
-
-  new ResizeObserver(size).observe(canvas);
-  size();
-  return {
-    repaintIfUntouched() {
-      if (done || strokes || !canvas.width) return;
-      ctx.globalCompositeOperation = 'source-over';
-      paintCoating(ctx, canvas.width, canvas.height);
-    }
-  };
-}
-
-/* ---------- confetti ---------- */
-const cf = document.getElementById('confetti');
-const cctx = cf.getContext('2d');
-let parts = [], raf = null;
-function confetti(from) {
-  cf.width = innerWidth * DPR; cf.height = innerHeight * DPR;
-  const r = from.getBoundingClientRect();
-  const ox = (r.left + r.width / 2) * DPR, oy = (r.top + r.height / 2) * DPR;
-  const colors = ['#8ccfdc', '#5aa9bb', '#bfe6ee', '#ffffff', '#a6dae5', '#4f9fb2', '#fde7a8'];
-  for (let i = 0; i < 220; i++) {
-    const a = Math.random() * Math.PI * 2, s = (4 + Math.random() * 12) * DPR;
-    parts.push({ x: ox, y: oy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 8 * DPR,
-      w: (6 + Math.random() * 6) * DPR, h: (3 + Math.random() * 4) * DPR,
-      rot: Math.random() * 6, vr: (Math.random() - .5) * .4,
-      c: colors[i % colors.length], life: 0 });
-  }
-  // gentle rain from the top too
-  for (let i = 0; i < 120; i++) {
-    parts.push({ x: Math.random() * cf.width, y: -Math.random() * cf.height * .5, vx: (Math.random() - .5) * 2, vy: (2 + Math.random() * 3) * DPR,
-      w: (6 + Math.random() * 6) * DPR, h: (3 + Math.random() * 4) * DPR,
-      rot: Math.random() * 6, vr: (Math.random() - .5) * .3, c: colors[i % colors.length], life: 0 });
-  }
-  if (!raf) loop();
-}
-function loop() {
-  cctx.clearRect(0, 0, cf.width, cf.height);
-  parts = parts.filter(p => p.y < cf.height + 40 && p.life < 600);
-  for (const p of parts) {
-    p.vy += .25 * DPR; p.vx *= .985; p.vy *= .985;
-    p.x += p.vx + Math.sin(p.life / 10) * .6; p.y += p.vy; p.rot += p.vr; p.life++;
-    cctx.save(); cctx.translate(p.x, p.y); cctx.rotate(p.rot);
-    cctx.fillStyle = p.c; cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.life / 8)) + 1);
-    cctx.restore();
-  }
-  raf = parts.length ? requestAnimationFrame(loop) : (cctx.clearRect(0, 0, cf.width, cf.height), null);
-}
-
-/* paint right away (never show the answer), then repaint untouched cards once the font arrives */
-const medals = [...document.querySelectorAll('.medal')].map(setupScratch);
-if (document.fonts) document.fonts.ready.then(() => medals.forEach(m => m.repaintIfUntouched()));
+}));
 </script>
 </body>
 </html>

@@ -1,0 +1,151 @@
+  :root {
+    --card-w: min(100vw, 460px);
+    --u: calc(var(--card-w) / 100);           /* 1% of card width */
+    --blue: #8ccfdc;
+    --blue-dark: #5aa9bb;
+    --pink: #f0a9bb;
+    --pink-dark: #cf7d93;
+    --ink: #111;
+    --paper: #f9fafb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Montserrat", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  /* ---------- the card ---------- */
+  .card {
+    position: relative;
+    width: var(--card-w);
+    min-height: 100dvh;
+    background: linear-gradient(#ffffff 0%, var(--paper) 35%, var(--paper) 100%);
+    overflow: hidden;
+    padding: calc(var(--u) * 36) calc(var(--u) * 5) calc(var(--u) * 12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  html { background: var(--paper); }
+  @media (min-width: 600px) and (min-height: 700px) {
+    :root { --card-w: min(460px, calc((100dvh - 64px) * 0.49)); }
+    html, body {
+      background:
+        radial-gradient(1200px 700px at 15% 10%, #fde3ea 0%, transparent 60%),
+        radial-gradient(900px 600px at 90% 90%, #e2f2f6 0%, transparent 60%),
+        #f8e6ec;
+    }
+    .card {
+      min-height: 0;
+      aspect-ratio: 9 / 18.5;
+      border-radius: calc(var(--u) * 11);
+      box-shadow:
+        0 0 0 calc(var(--u) * 2.6) #1b1b1d,
+        0 0 0 calc(var(--u) * 3) #3a3a3e,
+        0 30px 80px rgba(120, 60, 80, .35);
+      margin: 32px 0;
+    }
+    .card::before {               /* phone notch */
+      content: "";
+      position: absolute; z-index: 20;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 48%; height: calc(var(--u) * 7);
+      background: #1b1b1d;
+      border-radius: 0 0 calc(var(--u) * 5) calc(var(--u) * 5);
+    }
+  }
+
+  /* ---------- clouds ---------- */
+  .cloud { position: absolute; pointer-events: none; overflow: visible; }
+  .cloud.left  { top: calc(var(--u) * 12); left: calc(var(--u) * -4); width: calc(var(--u) * 36); }
+  .cloud.right { top: calc(var(--u) * 9); right: calc(var(--u) * -4); width: calc(var(--u) * 40); }
+
+  /* ---------- BABY blocks ---------- */
+  .blocks {
+    display: flex;
+    gap: calc(var(--u) * 1.6);
+    margin-bottom: calc(var(--u) * 3);
+  }
+  .block {
+    --c: var(--pink);
+    width: calc(var(--u) * 10.5);
+    height: calc(var(--u) * 10.5);
+    border-radius: calc(var(--u) * 2.2);
+    border: calc(var(--u) * 1.1) solid var(--c);
+    background: color-mix(in srgb, var(--c) 18%, #fff);
+    box-shadow: inset 0 0 0 calc(var(--u) * .5) #fff, 0 calc(var(--u) * .8) calc(var(--u) * 1.4) rgba(0,0,0,.08);
+    display: grid; place-items: center;
+    font-family: "Lilita One", sans-serif;
+    font-size: calc(var(--u) * 7);
+    color: #fff;
+    -webkit-text-stroke: calc(var(--u) * .45) var(--c);
+    paint-order: stroke fill;
+    line-height: 1;
+  }
+  .block:nth-child(1) { --c: #ee9fb3; transform: translateY(calc(var(--u) * 2.2)) rotate(-9deg); }
+  .block:nth-child(2) { --c: #8fd0d4; transform: translateY(calc(var(--u) * 4))   rotate(-4deg); }
+  .block:nth-child(3) { --c: #f3b7c3; transform: translateY(calc(var(--u) * -.4)) rotate(-6deg); }
+  .block:nth-child(4) { --c: #7cc6d8; transform: translateY(calc(var(--u) * 1.4)) rotate(5deg); }
+
+  /* ---------- BOY or GIRL ---------- */
+  .title {
+    display: flex; align-items: baseline; justify-content: center;
+    gap: calc(var(--u) * 3);
+    font-family: "Lilita One", sans-serif;
+    line-height: 1;
+    margin-bottom: calc(var(--u) * 6);
+  }
+  .title .boy, .title .girl {
+    font-size: calc(var(--u) * 17);
+    letter-spacing: calc(var(--u) * .2);
+  }
+  .title .boy {
+    color: #bfe6ee;
+    text-shadow:
+      calc(var(--u) * .3) calc(var(--u) * .3) 0 #a6dae5,
+      calc(var(--u) * .6) calc(var(--u) * .6) 0 #93cfdc,
+      calc(var(--u) * .9) calc(var(--u) * .9) 0 #84c5d4,
+      calc(var(--u) * 1.2) calc(var(--u) * 1.2) 0 #77bccd,
+      calc(var(--u) * 1.5) calc(var(--u) * 1.6) calc(var(--u) * 1.6) rgba(70,140,160,.35);
+  }
+  .title .girl {
+    color: #f6d3dc;
+    text-shadow:
+      calc(var(--u) * .3) calc(var(--u) * .3) 0 #f1bccb,
+      calc(var(--u) * .6) calc(var(--u) * .6) 0 #eaaabd,
+      calc(var(--u) * .9) calc(var(--u) * .9) 0 #e39ab0,
+      calc(var(--u) * 1.2) calc(var(--u) * 1.2) 0 #dc8ca5,
+      calc(var(--u) * 1.5) calc(var(--u) * 1.6) calc(var(--u) * 1.6) rgba(190,90,120,.3);
+  }
+  .title .or {
+    font-family: "Montserrat", sans-serif;
+    font-style: italic; font-weight: 700;
+    font-size: calc(var(--u) * 6.4);
+    transform: translateY(calc(var(--u) * -2));
+  }
+
+  /* ---------- confetti ---------- */
+  #confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 50; }
+
+
+  /* ---------- scratch areas ----------
+     .scratch wraps the hidden content (.under) and a <canvas> foil.
+     Until the foil is painted (.ready) the content stays hidden and a CSS foil shows,
+     so the answer never flashes while the page loads. */
+  .scratch canvas {
+    background:
+      linear-gradient(135deg, rgba(255,209,220,.45), rgba(255,244,194,.45), rgba(201,245,217,.45), rgba(201,232,255,.45), rgba(227,209,255,.45)),
+      linear-gradient(135deg, #d9dde2, #f4f5f7 25%, #c4c9cf 50%, #eef0f2 75%, #b9bec5);
+  }
+  .scratch.ready canvas { background: none; }
+  .scratch:not(.ready) .under { visibility: hidden; }
