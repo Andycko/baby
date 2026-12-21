@@ -26,7 +26,7 @@ function paintCoating(ctx, w, h, label) {
   }
   // label
   if (!label) return;
-  const lines = label.split('\n'), fs = Math.round(Math.min(w, h) * .11);
+  const lines = label.split("\n"), fs = Math.round(Math.min(w, h) * (label.length === 1 ? .42 : .11));
   ctx.fillStyle = 'rgba(110,110,125,.55)';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.font = `${fs}px "Lilita One", sans-serif`;
@@ -34,7 +34,7 @@ function paintCoating(ctx, w, h, label) {
 }
 
 function setupScratch(el, opts = {}) {
-  const { shape = 'circle', threshold = .55, label = 'SCRATCH\nHERE', onReveal = () => {} } = opts;
+  const { shape = 'circle', threshold = .55, label = 'SCRATCH\nHERE', brushSize = .13, onReveal = () => {} } = opts;
   const canvas = el.querySelector('canvas');
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   let drawing = false, last = null, done = false, strokes = 0;
@@ -65,7 +65,7 @@ function setupScratch(el, opts = {}) {
   }
 
   function scratch(p) {
-    const brush = Math.min(canvas.width, canvas.height) * .13;
+    const brush = Math.min(canvas.width, canvas.height) * brushSize;
     ctx.globalCompositeOperation = 'destination-out';
     ctx.lineCap = ctx.lineJoin = 'round';
     ctx.lineWidth = brush;
