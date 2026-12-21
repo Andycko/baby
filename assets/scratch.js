@@ -29,7 +29,7 @@ function paintCoating(ctx, w, h, label) {
   const lines = label.split("\n"), fs = Math.round(Math.min(w, h) * (label.length === 1 ? .42 : .11));
   ctx.fillStyle = 'rgba(110,110,125,.55)';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.font = `${fs}px "Lilita One", sans-serif`;
+  ctx.font = `${fs}px "Titan One", sans-serif`;
   lines.forEach((t, i) => ctx.fillText(t, w / 2, h / 2 + (i - (lines.length - 1) / 2) * fs * 1.25));
 }
 

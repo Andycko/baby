@@ -69,8 +69,8 @@
   .tile[data-sex="girl"] { --tint: #fbe7ed; --word: #c97b90; }
   .tile .lamb { width: 92%; margin-top: -10%; }
   .tile .word {
-    font-family: "Lilita One", sans-serif;
-    font-size: calc(var(--u) * 4.6);
+    font-family: "Titan One", sans-serif;
+    font-size: calc(var(--u) * 4.2);
     line-height: 1;
     color: var(--word);
     margin-top: -8%;
@@ -104,7 +104,7 @@
     margin-top: calc(var(--u) * 5);
     min-height: calc(var(--u) * 18);
     text-align: center;
-    font-family: "Lilita One", sans-serif;
+    font-family: "Titan One", sans-serif;
     line-height: 1.05;
   }
   .result .hint {
@@ -117,7 +117,7 @@
   }
   .result .big {
     display: none;
-    font-size: calc(var(--u) * 15);
+    font-size: calc(var(--u) * 12.5);
     color: #bfe6ee;
     text-shadow:
       calc(var(--u) * .3) calc(var(--u) * .3) 0 #a6dae5,
@@ -131,8 +131,8 @@
 
   /* ---------- longer words (Slovak) ---------- */
   .title.stacked { flex-direction: column; align-items: center; gap: 0; margin-bottom: calc(var(--u) * 3); }
-  .title.stacked .boy, .title.stacked .girl { font-size: calc(var(--u) * 11.5); }
+  .title.stacked .boy, .title.stacked .girl { font-size: calc(var(--u) * 10.5); }
   .title.stacked .or { transform: none; margin: calc(var(--u) * .6) 0 calc(var(--u) * .6); font-size: calc(var(--u) * 4.4); }
   .card:has(.title.stacked) { padding-top: calc(var(--u) * 27); }
-  .tile .word.long { font-size: calc(var(--u) * 3.2); }
-  .result .big.long { font-size: calc(var(--u) * 11.5); }
+  .tile .word.long { font-size: calc(var(--u) * 2.9); }
+  .result .big.long { font-size: calc(var(--u) * 9.4); white-space: nowrap; }
