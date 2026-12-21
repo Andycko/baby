@@ -60,14 +60,14 @@ const T = {{
 '''
 J = json.dumps
 pages = {
-  'en': dict(lang='en', title='Baby — Boy or Girl?',
+  'en': dict(lang='en', title='Baby Szalma — Boy or Girl?',
     desc='Scratch the tic-tac-toe card: three in a row tells you, boy or girl?',
     title_cls='', BOY='BOY', OR='OR', GIRL='GIRL',
     rules='Get <b>3 in a row</b> to find out!', hint='Scratch the squares',
     won="IT'S A BOY!", big_cls='',
     boy_word=J('BOY'), girl_word=J('GIRL'), aria=J('Scratch to reveal'),
     left='n => `Keep going… ${n} left`'),
-  'sk': dict(lang='sk', title='Bábätko — chlapec alebo dievča?',
+  'sk': dict(lang='sk', title='Bábätko Szalma — chlapec alebo dievča?',
     desc='Zotri políčka na piškvorkách: tri v rade prezradia, či to bude chlapec alebo dievča.',
     title_cls=' stacked', BOY='CHLAPEC', OR='ALEBO', GIRL='DIEVČA',
     rules='Nájdi <b>3 v rade</b> a dozvieš sa to!', hint='Zotri políčka',
