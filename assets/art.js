@@ -105,8 +105,12 @@ document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="
     <stop offset="0" stop-color="#fffbf8"/><stop offset="1" stop-color="#f3e4dd"/>
   </radialGradient></defs></svg>`);
 
-document.querySelectorAll('svg[data-art]').forEach((svg, i) => {
-  const pal = svg.dataset.palette;
-  svg.innerHTML = svg.dataset.art === 'lamb' ? lamb(pal) : cloud(4, 6, 192, 100, pal, 50 + i);
-});
+let artCount = 0;
+function drawArt(root = document) {
+  root.querySelectorAll('svg[data-art]:empty').forEach(svg => {
+    const pal = svg.dataset.palette;
+    svg.innerHTML = svg.dataset.art === 'lamb' ? lamb(pal) : cloud(4, 6, 192, 100, pal, 50 + artCount++);
+  });
+}
+drawArt();
 

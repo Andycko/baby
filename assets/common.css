@@ -15,7 +15,7 @@
     color: var(--ink);
     background: var(--paper);
     display: flex;
-    align-items: center;
+    align-items: flex-start;   /* the card centres itself with auto margins, so a tall card never gets cut off at the top */
     justify-content: center;
     min-height: 100dvh;
     -webkit-tap-highlight-color: transparent;
@@ -52,7 +52,7 @@
         0 0 0 calc(var(--u) * 2.6) #1b1b1d,
         0 0 0 calc(var(--u) * 3) #3a3a3e,
         0 30px 80px rgba(120, 60, 80, .35);
-      margin: 32px 0;
+      margin: auto 0;
     }
     .card::before {               /* phone notch */
       content: "";

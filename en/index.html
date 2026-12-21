@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baby — Boy or Girl? Three in a row</title>
+<meta name="description" content="Scratch the tic-tac-toe card: three in a row tells you, boy or girl?">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="sk" href="../sk/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Montserrat:ital,wght@0,500;0,600;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common.css?v=5">
+<link rel="stylesheet" href="../assets/game.css?v=5">
+</head>
+<body>
+<main class="card">
+  <svg class="cloud left" data-art="cloud" data-palette="sky" viewBox="0 0 200 110" aria-hidden="true"></svg>
+  <svg class="cloud right" data-art="cloud" data-palette="rainbow" viewBox="0 0 200 110" aria-hidden="true"></svg>
+
+  <div class="blocks" aria-label="Baby">
+    <div class="block">B</div><div class="block">A</div><div class="block">B</div><div class="block">Y</div>
+  </div>
+
+  <h1 class="title"><span class="boy">BOY</span><span class="or">OR</span><span class="girl">GIRL</span></h1>
+
+  <p class="rules">Get <b>3 in a row</b> to find out!</p>
+
+  <div class="ticket">
+    <div class="board" id="board">
+      <svg class="strike" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line id="strike"/></svg>
+    </div>
+  </div>
+
+  <div class="result" id="result" aria-live="polite">
+    <div class="hint">Scratch the squares</div>
+    <div class="big">IT'S A BOY!</div>
+  </div>
+
+  <canvas id="confetti"></canvas>
+</main>
+
+<script>
+const T = {
+  boy: "BOY", girl: "GIRL",
+  scratchAria: "Scratch to reveal",
+  left: n => `Keep going… ${n} left`
+};
+</script>
+<script src="../assets/art.js?v=5"></script>
+<script src="../assets/scratch.js?v=5"></script>
+<script src="../assets/game.js?v=5"></script>
+</body>
+</html>
