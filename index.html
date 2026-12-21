@@ -3,74 +3,148 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Baby — Boy or Girl? Scratch to reveal</title>
-<meta name="description" content="Scratch to find out: boy or girl?">
+<title>Baby — Boy or Girl? Three in a row</title>
+<meta name="description" content="Scratch the tic-tac-toe card: three in a row tells you, boy or girl?">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Montserrat:ital,wght@0,500;0,600;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Montserrat:ital,wght@0,500;0,600;0,800;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/common.css?v=3">
 <style>
-  /* ---------- rows ---------- */
-  .row {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-  }
-  .row + .row { margin-top: calc(var(--u) * 2); }
-  .lamb { width: 100%; justify-self: center; overflow: visible; }
-  .row.r1 .lamb { transform: translate(calc(var(--u) * 2), calc(var(--u) * 2)); }
-  .row.r2 .lamb { transform: translate(calc(var(--u) * 1), calc(var(--u) * 8)); }
+  .card { padding-top: calc(var(--u) * 30); }
+  .title { margin-bottom: calc(var(--u) * 4); }
 
-  /* ---------- scratch medallion ---------- */
-  .medal {
+  .rules {
+    font-weight: 600;
+    font-size: calc(var(--u) * 3.6);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: calc(var(--u) * 4);
+  }
+  .rules b { font-weight: 800; }
+
+  /* ---------- the board ---------- */
+  .ticket {
     position: relative;
-    width: 100%;
+    width: 90%;
+    padding: calc(var(--u) * 4);
+    border-radius: calc(var(--u) * 5);
+    background: #fff;
+    box-shadow: 0 calc(var(--u) * 1.5) calc(var(--u) * 5) rgba(120, 90, 110, .14);
+  }
+  .ticket::before {
+    content: "";
+    position: absolute; inset: calc(var(--u) * 1.6);
+    border-radius: calc(var(--u) * 3.6);
+    border: calc(var(--u) * .6) dashed #f0b9c7;
+    pointer-events: none;
+  }
+  .board {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(var(--u) * 1.4);
+    padding: calc(var(--u) * .5);
+  }
+  /* hand-drawn looking # lines behind the squares */
+  .board::before, .board::after {
+    content: "";
+    position: absolute; pointer-events: none;
+    background:
+      linear-gradient(#9fd3df, #9fd3df) 33.33% 0 / calc(var(--u) * .9) 100% no-repeat,
+      linear-gradient(#9fd3df, #9fd3df) 66.66% 0 / calc(var(--u) * .9) 100% no-repeat;
+    inset: 0;
+    border-radius: 2px;
+  }
+  .board::after {
+    background:
+      linear-gradient(#f0b9c7, #f0b9c7) 0 33.33% / 100% calc(var(--u) * .9) no-repeat,
+      linear-gradient(#f0b9c7, #f0b9c7) 0 66.66% / 100% calc(var(--u) * .9) no-repeat;
+  }
+
+  .tile {
+    position: relative; z-index: 1;
     aspect-ratio: 1;
+    border-radius: calc(var(--u) * 2.6);
+    overflow: hidden;
     user-select: none; -webkit-user-select: none;
     touch-action: none;
+    margin: calc(var(--u) * 1);
   }
-  .medal.done { touch-action: auto; }
-  .medal svg.art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .curve {
-    font-family: "Montserrat", sans-serif; font-weight: 500;
-    font-size: 15.5px; letter-spacing: .3px; fill: #111;
+  .tile.done { touch-action: auto; }
+  .tile .under {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 40%, #fff 0%, var(--tint) 100%);
   }
-  .medal canvas {
-    position: absolute;
-    /* covers circle cx=130 cy=145 r=94 in a 260 viewBox (a bit wider than the painted ring) */
-    left: 13.85%; top: 19.62%;
-    width: 72.3%; height: 72.3%;
-    border-radius: 50%;
-    touch-action: none;
+  .tile[data-sex="boy"]  { --tint: #e3f3f7; --word: #4f9fb2; }
+  .tile[data-sex="girl"] { --tint: #fbe7ed; --word: #c97b90; }
+  .tile .lamb { width: 92%; margin-top: -10%; }
+  .tile .word {
+    font-family: "Lilita One", sans-serif;
+    font-size: calc(var(--u) * 4.6);
+    line-height: 1;
+    color: var(--word);
+    margin-top: -8%;
+    letter-spacing: .03em;
+  }
+  .tile canvas {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
     cursor: grab;
-    transition: opacity .7s ease;
+    transition: opacity .5s ease;
   }
-  .medal canvas:active { cursor: grabbing; }
-  .medal.done canvas { opacity: 0; pointer-events: none; }
-  .medal .hint {
-    position: absolute; left: 0; right: 0; bottom: -2%;
+  .tile canvas:active { cursor: grabbing; }
+  .tile.done canvas { opacity: 0; pointer-events: none; }
+
+  @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+  .tile.done .under > * { animation: pop .45s ease; }
+  .tile.match { box-shadow: 0 0 0 calc(var(--u) * .8) #7cc6d8, 0 0 calc(var(--u) * 4) rgba(124,198,216,.8); transition: box-shadow .4s; }
+
+  /* the winning stroke */
+  .strike { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+  .strike line {
+    stroke: #5aa9bb; stroke-width: 3.2; stroke-linecap: round;
+    stroke-dasharray: 150; stroke-dashoffset: 150;
+    filter: drop-shadow(0 0 1.5px rgba(255,255,255,.9));
+  }
+  .strike line { visibility: hidden; }
+  .won .strike line { visibility: visible; transition: stroke-dashoffset .6s ease .15s; stroke-dashoffset: 0; }
+
+  /* ---------- result ---------- */
+  .result {
+    margin-top: calc(var(--u) * 5);
+    min-height: calc(var(--u) * 18);
     text-align: center;
-    font-size: calc(var(--u) * 2.6);
-    font-weight: 600; letter-spacing: .12em;
-    color: #9a9aa3; text-transform: uppercase;
-    transition: opacity .4s;
+    font-family: "Lilita One", sans-serif;
+    line-height: 1.05;
   }
-  .medal.done .hint { opacity: 0; }
-
-  .row.r1 .medal { transform: translateX(calc(var(--u) * -1)); }
-  .row.r2 .medal { transform: translateX(calc(var(--u) * 1)); }
-
-  @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
-  .medal.done svg.art .reveal { transform-origin: 130px 145px; animation: pop .6s ease; }
-  @keyframes wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
-  .medal.wrong.done svg.art .reveal { animation: wiggle .25s ease 3; }
+  .result .hint {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: calc(var(--u) * 3);
+    letter-spacing: .12em;
+    color: #9a9aa3;
+    text-transform: uppercase;
+  }
+  .result .big {
+    display: none;
+    font-size: calc(var(--u) * 15);
+    color: #bfe6ee;
+    text-shadow:
+      calc(var(--u) * .3) calc(var(--u) * .3) 0 #a6dae5,
+      calc(var(--u) * .6) calc(var(--u) * .6) 0 #93cfdc,
+      calc(var(--u) * .9) calc(var(--u) * .9) 0 #84c5d4,
+      calc(var(--u) * 1.2) calc(var(--u) * 1.2) 0 #77bccd,
+      calc(var(--u) * 1.5) calc(var(--u) * 1.6) calc(var(--u) * 1.6) rgba(70,140,160,.35);
+  }
+  .result.won .hint { display: none; }
+  .result.won .big { display: block; animation: pop .7s ease; }
 </style>
 </head>
 <body>
 <main class="card">
-
   <svg class="cloud left" data-art="cloud" data-palette="sky" viewBox="0 0 200 110" aria-hidden="true"></svg>
   <svg class="cloud right" data-art="cloud" data-palette="rainbow" viewBox="0 0 200 110" aria-hidden="true"></svg>
 
@@ -80,101 +154,88 @@
 
   <h1 class="title"><span class="boy">BOY</span><span class="or">OR</span><span class="girl">GIRL</span></h1>
 
-  <!-- Row 1: lamb on blue cloud + BOY medallion -->
-  <section class="row r1">
-    <svg class="lamb" data-art="lamb" data-palette="blue" viewBox="0 0 200 190" aria-hidden="true"></svg>
+  <p class="rules">Get <b>3 in a row</b> to find out!</p>
 
-    <div class="medal scratch" data-reveal="boy">
-      <svg class="art" viewBox="0 0 260 260" aria-hidden="true">
-        <defs>
-          <path id="arcA" d="M 22 177 A 112 112 0 1 1 238 177"/>
-        </defs>
-        <text class="curve"><textPath href="#arcA" startOffset="50%" text-anchor="middle">IF YOU THINK IT'S A BOY...</textPath></text>
-        <g class="reveal under">
-          <use href="#ringBlue"/>
-          <text x="130" y="143" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="40" fill="#4f9fb2">IT'S A</text>
-          <text x="130" y="186" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="44" fill="#4f9fb2">BOY!</text>
-        </g>
-      </svg>
-      <canvas aria-label="Scratch to reveal"></canvas>
-      <div class="hint">Scratch me</div>
+  <div class="ticket">
+    <div class="board" id="board">
+      <svg class="strike" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line id="strike"/></svg>
     </div>
-  </section>
+  </div>
 
-  <!-- Row 2: GIRL medallion + lamb on pink cloud -->
-  <section class="row r2">
-    <div class="medal scratch wrong" data-reveal="wrong">
-      <svg class="art" viewBox="0 0 260 260" aria-hidden="true">
-        <defs>
-          <path id="arcB" d="M 22 177 A 112 112 0 1 1 238 177"/>
-        </defs>
-        <text class="curve"><textPath href="#arcB" startOffset="50%" text-anchor="middle">IF YOU THINK IT'S A GIRL...</textPath></text>
-        <g class="reveal under">
-          <use href="#ringPink"/>
-          <text x="130" y="161" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="38" fill="#c97b90">WRONG</text>
-        </g>
-      </svg>
-      <canvas aria-label="Scratch to reveal"></canvas>
-      <div class="hint">Scratch me</div>
-    </div>
-
-    <svg class="lamb" data-art="lamb" data-palette="pink" viewBox="0 0 200 190" aria-hidden="true"></svg>
-  </section>
-
-  <!-- ===== shared art ===== -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7" result="n"/>
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="10"/>
-      </filter>
-      <filter id="wcBlob" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="11" result="n"/>
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="16"/>
-      </filter>
-      <filter id="grain">
-        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/>
-        <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .25 0"/>
-        <feComposite in2="SourceGraphic" operator="in"/>
-      </filter>
-
-      <radialGradient id="gBlue" cx="45%" cy="40%" r="60%">
-        <stop offset="0" stop-color="#bfe3ea"/><stop offset=".7" stop-color="#9fd2de"/><stop offset="1" stop-color="#86c3d1"/>
-      </radialGradient>
-      <radialGradient id="gPink" cx="45%" cy="40%" r="60%">
-        <stop offset="0" stop-color="#f0cbd4"/><stop offset=".7" stop-color="#e3b0bf"/><stop offset="1" stop-color="#d79bad"/>
-      </radialGradient>
-
-      <!-- watercolour medallions (centre 130,145 r 88) -->
-      <g id="ringBlue">
-        <circle cx="130" cy="145" r="86" fill="url(#gBlue)" filter="url(#wc)"/>
-        <circle cx="130" cy="145" r="86" fill="#fff" filter="url(#grain)" opacity=".5"/>
-        <path d="M78 150c-6-22 10-38 26-36 6-14 26-18 38-8 14-8 34 0 36 16 16 4 22 22 12 34 4 16-12 28-28 24-10 12-32 12-42 2-16 6-36-4-34-18-10-2-12-10-8-14z"
-              fill="#fdfefe" filter="url(#wcBlob)"/>
-      </g>
-      <g id="ringPink">
-        <circle cx="130" cy="145" r="86" fill="url(#gPink)" filter="url(#wc)"/>
-        <circle cx="130" cy="145" r="86" fill="#fff" filter="url(#grain)" opacity=".5"/>
-        <path d="M70 150c-6-22 12-38 28-34 8-16 30-18 40-8 16-8 36 0 38 16 18 4 22 22 12 34 4 16-12 28-28 24-12 12-34 12-44 2-18 6-38-4-36-18-10-2-14-10-10-16z"
-              fill="#fefcfd" filter="url(#wcBlob)"/>
-      </g>
-
-    </defs>
-  </svg>
+  <div class="result" id="result" aria-live="polite">
+    <div class="hint">Scratch the squares</div>
+    <div class="big">IT'S A BOY!</div>
+  </div>
 
   <canvas id="confetti"></canvas>
 </main>
 
+<script>
+/* ---------- deal a board ----------
+   Exactly one line of three boys, no line of three girls, 5 boys / 4 girls like a real finished game.
+   The winning line is picked at random every load. */
+const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function deal() {
+  for (;;) {
+    const win = LINES[Math.floor(Math.random() * LINES.length)];
+    const rest = [...Array(9).keys()].filter(i => !win.includes(i)).sort(() => Math.random() - .5);
+    const cells = Array(9).fill('girl');
+    win.forEach(i => cells[i] = 'boy');
+    rest.slice(0, 2).forEach(i => cells[i] = 'boy');
+    const lines = sex => LINES.filter(l => l.every(i => cells[i] === sex));
+    if (lines('boy').length === 1 && lines('girl').length === 0) return { cells, win };
+  }
+}
+const { cells, win } = deal();
+const board = document.getElementById('board');
+cells.forEach(sex => board.insertAdjacentHTML('beforeend', `
+  <div class="tile scratch" data-sex="${sex}">
+    <div class="under">
+      <svg class="lamb" data-art="lamb" data-palette="${sex === 'boy' ? 'blue' : 'pink'}" viewBox="0 0 200 190" aria-hidden="true"></svg>
+      <div class="word">${sex.toUpperCase()}</div>
+    </div>
+    <canvas aria-label="Scratch to reveal"></canvas>
+  </div>`));
+</script>
 <script src="assets/art.js?v=3"></script>
 <script src="assets/scratch.js?v=3"></script>
 <script>
-/* page wiring */
-document.querySelectorAll('.medal').forEach(m => setupScratch(m, {
-  shape: 'circle',
-  onReveal(el, canvas) {
-    const boy = el.dataset.reveal === 'boy';
-    if (navigator.vibrate) navigator.vibrate(boy ? [40, 60, 40] : 60);
-    if (boy) confetti(canvas);
+const result = document.getElementById('result');
+const tiles = [...document.querySelectorAll('.tile')];
+let won = false;
+
+function drawStrike() {
+  // centre of a cell in board percentages
+  const c = i => [(i % 3) * 33.33 + 16.67, Math.floor(i / 3) * 33.33 + 16.67];
+  const [a, b] = [c(win[0]), c(win[2])];
+  const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy), ext = 9 / len; // overshoot a little
+  const line = document.getElementById('strike');
+  line.setAttribute('x1', a[0] - dx * ext); line.setAttribute('y1', a[1] - dy * ext);
+  line.setAttribute('x2', b[0] + dx * ext); line.setAttribute('y2', b[1] + dy * ext);
+  board.classList.add('won');
+}
+
+tiles.forEach(t => setupScratch(t, {
+  shape: 'rect',
+  threshold: .45,
+  brushSize: .24,
+  label: '?',
+  onReveal() {
+    if (navigator.vibrate) navigator.vibrate(20);
+    if (won) return;
+    if (win.every(i => tiles[i].classList.contains('done'))) {
+      won = true;
+      win.forEach(i => tiles[i].classList.add('match'));
+      drawStrike();
+      setTimeout(() => {
+        result.classList.add('won');
+        if (navigator.vibrate) navigator.vibrate([40, 60, 40, 60, 80]);
+        confetti(result, undefined, 1.5);
+      }, 700);
+    } else {
+      const left = tiles.filter(x => !x.classList.contains('done')).length;
+      result.querySelector('.hint').textContent = `Keep going… ${left} left`;
+    }
   }
 }));
 </script>
