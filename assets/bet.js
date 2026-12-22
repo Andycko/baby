@@ -17,6 +17,14 @@ const TEXT = {
     noName: 'Enter your name first.', noBet: 'Pick boy or girl first.', noStake: 'Enter a whole amount from €1 to €1000.',
     failed: 'Your bet was not saved. Check your connection and try again.',
     loadFailed: "Couldn't load the bets. Reload the page to try again.",
+    termsTitle: 'The small print',
+    terms: [
+      'Whole euros only, €1 to €1000. The baby does not accept crypto.',
+      'Bets are final. “My finger slipped” is not a recognised legal defence.',
+      'One bet per name. Inventing a cousin called Test2 is fraud.',
+      'Winners share the pot by bet size. Bet €1, win like someone who bet €1.',
+      'If nobody guesses right, the pot goes to the Nappy Fund. The Nappy Fund thanks you for your confidence.',
+    ],
   },
   sk: {
     boy: 'CHLAPEC', or: 'ALEBO', girl: 'DIEVČA', other: 'English',
@@ -30,6 +38,14 @@ const TEXT = {
     noName: 'Najprv zadaj svoje meno.', noBet: 'Najprv vyber chlapca alebo dievča.', noStake: 'Zadaj celú sumu od 1 € do 1000 €.',
     failed: 'Tip sa neuložil. Skontroluj pripojenie a skús to znova.',
     loadFailed: 'Tipy sa nepodarilo načítať. Obnov stránku a skús to znova.',
+    termsTitle: 'Malé písmenká',
+    terms: [
+      'Len celé eurá, od 1 € do 1000 €. Bábätko neprijíma kryptomeny.',
+      'Tipy sú konečné. „Ušmykol sa mi prst“ nie je uznávaná právna obhajoba.',
+      'Jeden tip na jedno meno. Vymyslieť si bratranca menom Test2 je podvod.',
+      'Výhercovia si delia bank podľa výšky stávky. Kto staví 1 €, vyhrá ako niekto, kto stavil 1 €.',
+      'Ak neuhádne nikto, bank putuje do Plienkového fondu. Plienkový fond ďakuje za dôveru.',
+    ],
   },
 };
 const CONFETTI = ['#8ccfdc', '#f0a9bb', '#bfe6ee', '#f6d3dc', '#ffffff', '#fde7a8'];   // both colours, so it hints at nothing
@@ -77,6 +93,11 @@ function render() {
   $('count').textContent = loaded ? t.count(all.length, t.money(pot())) : '';
   $('split').classList.toggle('empty', !pot());
   $('split').firstElementChild.style.width = (pot() ? pot('boy') / pot() * 100 : 0) + '%';
+  $('terms').replaceChildren(...t.terms.map(text => {
+    const li = document.createElement('li');
+    li.textContent = text;
+    return li;
+  }));
   $('note').textContent = note ? note.text(t) : '';
   $('note').classList.toggle('bad', !!note && note.bad);
   renderPayout();

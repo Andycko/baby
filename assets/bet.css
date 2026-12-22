@@ -73,6 +73,10 @@ fieldset { border: 0; margin-top: 12px; min-width: 0; }
 .side h3 b { font-weight: 400; }
 .side ul { list-style: none; }
 .side li { font-weight: 600; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.terms { width: 100%; margin-top: 20px; padding-top: 12px; border-top: 1px solid #dcdfe4; color: #5c5f66; font-size: 12px; line-height: 1.45; }
+.terms h2 { font-size: 12px; font-weight: 800; margin-bottom: 4px; }
+.terms ol { padding-left: 1.5em; }
+.terms li { font-weight: 500; margin-bottom: 3px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 /* longer words (Slovak) */
