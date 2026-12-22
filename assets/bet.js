@@ -1,108 +1,75 @@
-/* Betting page. Every bet is one JSON file in the Supabase Storage bucket "bets".
-   The key below is the publishable one: it may only list bets and add new ones.
-   To remove a bet, delete its file in the Supabase dashboard (Storage > bets). */
+/* Betting results page. Every bet is one JSON file in the Supabase Storage bucket "bets".
+   Betting is closed: the bucket no longer accepts new files, and the publishable key below can only read. */
 const API = 'https://slqgrfzhznpunnilvygp.supabase.co/storage/v1/object';
 const KEY = 'sb_publishable_udPx8UtUYY9rJPd70PBKNw_h4psC5cW';
+const RESULT = 'boy';
 
 const TEXT = {
   en: {
-    boy: 'BOY', or: 'OR', girl: 'GIRL', other: 'Slovensky',
-    nameLabel: 'Your name', betLabel: 'Your bet', place: 'Place my bet', placing: 'Placing…',
-    stakeLabel: 'How much?', money: n => `£${n}`,
-    payout: (stake, win) => `${stake} pays ${win} if you're right`,
-    odds: o => `odds ${o}`, noOdds: 'no bets yet',
-    count: (n, sum) => n === 0 ? 'No bets yet' : `${n === 1 ? '1 bet' : `${n} bets`}, ${sum} in the pot`,
-    ok: (name, bet, sum) => `${name}, your bet is in: ${sum} on ${bet}!`,
-    taken: name => `There is already a bet under “${name}”. Bets are final. If that wasn't you, add your surname.`,
-    noName: 'Enter your name first.', noBet: 'Pick boy or girl first.', noStake: 'Enter a whole amount from £1 to £1000.',
-    failed: 'Your bet was not saved. Check your connection and try again.',
-    loadFailed: "Couldn't load the bets. Reload the page to try again.",
-    termsTitle: 'The small print',
-    terms: [
-      'Whole pounds only, £1 to £1000. The baby does not accept crypto.',
-      'Bets are final. “My finger slipped” is not a recognised legal defence.',
-      'One bet per name. Inventing a cousin called Test2 is fraud.',
-      'Winners share the pot by bet size. Bet £1, win like someone who bet £1.',
-      'If nobody guesses right, the pot goes to the Nappy Fund. The Nappy Fund thanks you for your confidence.',
-    ],
+    title: "IT'S A BOY!", other: 'Slovensky', winners: 'Winnings', losers: 'Losses',
+    money: s => `£${s}`, loading: 'Counting the money…',
+    pot: (n, sum) => `${n} bets, ${sum} in the pot`,
+    won: (stake, back) => `Bet ${stake}, gets back ${back}`,
+    lost: stake => `Bet ${stake} on girl`,
+    how: rate => `Winners share the pot by bet size: every £1 on boy gets back about ${rate}, including the £1 itself.`,
+    failed: "Couldn't load the results. Reload the page to try again.",
   },
   sk: {
-    boy: 'CHLAPEC', or: 'ALEBO', girl: 'DIEVČA', other: 'English',
-    nameLabel: 'Tvoje meno', betLabel: 'Tvoj tip', place: 'Podať tip', placing: 'Odosielam…',
-    stakeLabel: 'Koľko?', money: n => `${String(n).replace('.', ',')} £`,
-    payout: (stake, win) => `Za ${stake} dostaneš ${win}, ak uhádneš`,
-    odds: o => `kurz ${o.replace('.', ',')}`, noOdds: 'bez tipov',
-    count: (n, sum) => n === 0 ? 'Zatiaľ žiadne tipy' : `${n === 1 ? '1 tip' : n < 5 ? `${n} tipy` : `${n} tipov`}, v banku ${sum}`,
-    ok: (name, bet, sum) => `${name}, tvoj tip je zapísaný: ${bet}, ${sum}!`,
-    taken: name => `Pod menom „${name}“ už tip existuje. Tipy sa nedajú meniť. Ak nie je tvoj, pridaj priezvisko.`,
-    noName: 'Najprv zadaj svoje meno.', noBet: 'Najprv vyber chlapca alebo dievča.', noStake: 'Zadaj celú sumu od 1 £ do 1000 £.',
-    failed: 'Tip sa neuložil. Skontroluj pripojenie a skús to znova.',
-    loadFailed: 'Tipy sa nepodarilo načítať. Obnov stránku a skús to znova.',
-    termsTitle: 'Malé písmenká',
-    terms: [
-      'Len celé libry, od 1 £ do 1000 £. Bábätko neprijíma kryptomeny.',
-      'Tipy sú konečné. „Ušmykol sa mi prst“ nie je uznávaná právna obhajoba.',
-      'Jeden tip na jedno meno. Vymyslieť si bratranca menom Test2 je podvod.',
-      'Výhercovia si delia bank podľa výšky stávky. Kto staví 1 £, vyhrá ako niekto, kto stavil 1 £.',
-      'Ak neuhádne nikto, bank putuje do Plienkového fondu. Plienkový fond ďakuje za dôveru.',
-    ],
+    title: 'JE TO CHLAPEC!', other: 'English', winners: 'Výhry', losers: 'Prehry',
+    money: s => `${s.replace('.', ',')} £`, loading: 'Počítame peniaze…',
+    pot: (n, sum) => `${n} ${n === 1 ? 'tip' : n < 5 ? 'tipy' : 'tipov'}, v banku ${sum}`,
+    won: (stake, back) => `Stávka ${stake}, dostane späť ${back}`,
+    lost: stake => `Stávka ${stake} na dievča`,
+    how: rate => `Výhercovia si delia bank podľa výšky stávky: za každú 1 £ na chlapca sa vráti približne ${rate} vrátane vloženej 1 £.`,
+    failed: 'Výsledky sa nepodarilo načítať. Obnov stránku a skús to znova.',
   },
 };
-const CONFETTI = ['#8ccfdc', '#f0a9bb', '#bfe6ee', '#f6d3dc', '#ffffff', '#fde7a8'];   // both colours, so it hints at nothing
 const $ = id => document.getElementById(id);
 const langs = navigator.languages || [navigator.language || ''];
 let lang = langs.some(l => /^(sk|cs)\b/i.test(l)) ? 'sk' : 'en';
-let loaded = false, note = null;
-const bets = new Map();   // file name -> { name, bet, stake, at }
+let rows = null, failed = false;
 
-const clean = s => s.normalize('NFC').replace(/\s+/g, ' ').trim();
-// One bet per name: the file is called after the lowercased name, in hex so any alphabet works.
-const fileFor = name => [...new TextEncoder().encode(clean(name).toLowerCase())]
+const fileFor = name => [...new TextEncoder().encode(name.toLowerCase())]
   .map(b => b.toString(16).padStart(2, '0')).join('') + '.json';
 
-const validStake = n => Number.isInteger(n) && n >= 1 && n <= 1000;
-const readStake = () => { const s = $('stake').value.trim(); return /^\d+$/.test(s) ? Number(s) : NaN; };
-const pot = sex => [...bets.values()].reduce((sum, b) => sum + (!sex || b.bet === sex ? b.stake : 0), 0);
-
-// The whole pot is shared among the winners in proportion to their stakes.
-function renderPayout() {
-  const t = TEXT[lang], stake = readStake(), bet = new FormData($('form')).get('bet');
-  const show = loaded && bet && validStake(stake);
-  const win = show ? stake * (pot() + stake) / (pot(bet) + stake) : 0;
-  $('payout').textContent = show ? t.payout(t.money(stake), t.money(Number.isInteger(win) ? win : win.toFixed(2))) : '';
+// Works in pence. Each winner's share is rounded down, then the leftover pence go to
+// the largest remainders, so the payouts always add up to exactly the pot.
+function settle(bets) {
+  const sum = list => list.reduce((s, b) => s + b.stake, 0);
+  const winners = bets.filter(b => b.bet === RESULT), pot = sum(bets) * 100, winning = sum(winners);
+  const out = bets.map(b => {
+    const exact = b.bet === RESULT ? b.stake * pot / winning : 0;
+    return { ...b, back: Math.floor(exact), rest: exact - Math.floor(exact) };
+  });
+  let left = winners.length ? pot - out.reduce((s, b) => s + b.back, 0) : 0;
+  for (const b of [...out].sort((x, y) => y.rest - x.rest)) if (left > 0) { b.back++; left--; }
+  return out.map(b => ({ ...b, net: b.back - b.stake * 100 }));
 }
 
 function render() {
   const t = TEXT[lang];
+  const money = pence => t.money((pence / 100).toFixed(2)), whole = pounds => t.money(String(pounds));
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-t]').forEach(el => el.textContent = t[el.dataset.t]);
-  $('title').classList.toggle('stacked', lang === 'sk');
   $('lang').textContent = t.other;
   $('lang').lang = lang === 'sk' ? 'en' : 'sk';
-  const all = [...bets.values()].sort((a, b) => a.at < b.at ? -1 : 1);
-  for (const sex of ['boy', 'girl']) {
-    const side = all.filter(b => b.bet === sex);
-    $('n-' + sex).textContent = loaded ? side.length : '';
-    $('odds-' + sex).textContent = !loaded ? '' : pot(sex) ? t.odds((pot() / pot(sex)).toFixed(2)) : t.noOdds;
-    $('list-' + sex).replaceChildren(...side.map(b => {
-      const li = document.createElement('li');
-      li.textContent = b.stake ? `${b.name}, ${t.money(b.stake)}` : b.name;
+  if (!rows) { $('pot').textContent = failed ? t.failed : t.loading; return; }
+  const pot = rows.reduce((s, b) => s + b.stake, 0);
+  const winning = rows.filter(b => b.bet === RESULT).reduce((s, b) => s + b.stake, 0);
+  $('pot').textContent = t.pot(rows.length, whole(pot));
+  $('how').textContent = winning ? t.how(money(pot / winning * 100)) : '';
+  const span = (cls, text) => Object.assign(document.createElement('span'), { className: cls, textContent: text });
+  for (const [id, won] of [['winners', true], ['losers', false]]) {
+    const list = rows.filter(b => (b.bet === RESULT) === won).sort((a, b) => b.stake - a.stake);
+    $(id).hidden = !list.length;
+    $(id).querySelector('ul').replaceChildren(...list.map(b => {
+      const li = document.createElement('li'), who = document.createElement('div');
+      who.append(span('name', b.name), span('detail', won ? t.won(whole(b.stake), money(b.back)) : t.lost(whole(b.stake))));
+      li.append(who, span('net', (won ? '+' : '−') + money(Math.abs(b.net))));
       return li;
     }));
   }
-  $('count').textContent = loaded ? t.count(all.length, t.money(pot())) : '';
-  $('split').classList.toggle('empty', !pot());
-  $('split').firstElementChild.style.width = (pot() ? pot('boy') / pot() * 100 : 0) + '%';
-  $('terms').replaceChildren(...t.terms.map(text => {
-    const li = document.createElement('li');
-    li.textContent = text;
-    return li;
-  }));
-  $('note').textContent = note ? note.text(t) : '';
-  $('note').classList.toggle('bad', !!note && note.bad);
-  renderPayout();
 }
-function say(text, bad = false) { note = { text, bad }; render(); }
 
 async function load() {
   const res = await fetch(`${API}/list/bets`, {
@@ -110,56 +77,21 @@ async function load() {
     body: JSON.stringify({ prefix: '', limit: 1000 }),
   });
   if (!res.ok) throw new Error('list ' + res.status);
-  const files = (await res.json()).map(f => f.name);
-  const wanted = new Set(files);
-  for (const f of bets.keys()) if (!wanted.has(f)) bets.delete(f);
-  await Promise.all(files.filter(f => !bets.has(f)).map(async f => {
+  const bets = await Promise.all((await res.json()).map(async ({ name: f }) => {
     const r = await fetch(`${API}/public/bets/${f}`);
     if (!r.ok) throw new Error('read ' + r.status);
     const b = await r.json().catch(() => null);
-    // The bucket is open to anyone with the link, so skip files this page would not have written.
-    if (b && typeof b.name === 'string' && b.name.length <= 24 && ['boy', 'girl'].includes(b.bet) && fileFor(b.name) === f)
-      bets.set(f, { name: b.name, bet: b.bet, stake: validStake(b.stake) ? b.stake : 0, at: String(b.at) });
+    // skip anything the betting form would not have written
+    const ok = b && typeof b.name === 'string' && ['boy', 'girl'].includes(b.bet) &&
+      Number.isInteger(b.stake) && b.stake >= 1 && b.stake <= 1000 && fileFor(b.name) === f;
+    return ok ? b : null;
   }));
-  loaded = true;
-  render();
+  rows = settle(bets.filter(Boolean));
 }
 
-$('form').noValidate = true;
-$('form').addEventListener('submit', async e => {
-  e.preventDefault();
-  const name = clean($('name').value);
-  const bet = new FormData(e.target).get('bet'), stake = readStake();
-  if (!name) { say(t => t.noName, true); $('name').focus(); return; }
-  if (!bet) { say(t => t.noBet, true); return; }
-  if (!validStake(stake)) { say(t => t.noStake, true); $('stake').focus(); return; }
-  const button = $('place'), file = fileFor(name), record = { name, bet, stake, at: new Date().toISOString() };
-  button.disabled = true;
-  say(t => t.placing);
-  try {
-    const res = await fetch(`${API}/bets/${file}`, {
-      method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(record),
-    });
-    if (res.ok) {
-      bets.set(file, record);
-      e.target.reset();
-      say(t => t.ok(name, t[bet], t.money(stake)));
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) confetti($('place'), CONFETTI);
-    } else {
-      const err = await res.json().catch(() => ({}));
-      if (res.status === 409 || String(err.statusCode) === '409') say(t => t.taken(name), true);
-      else say(t => t.failed, true);
-    }
-  } catch { say(t => t.failed, true); }
-  button.disabled = false;
-  load().catch(() => {});
-});
-
-$('form').addEventListener('input', () => {
-  if (note && note.bad) { note = null; render(); }   // an old error no longer applies once they edit the form
-  else renderPayout();
-});
 $('lang').addEventListener('click', () => { lang = lang === 'sk' ? 'en' : 'sk'; render(); });
 render();
-load().catch(() => { if (!note) say(t => t.loadFailed, true); });
-setInterval(() => { if (!document.hidden) load().catch(() => {}); }, 20000);
+load().then(() => {
+  render();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) confetti(document.querySelector('.title'));
+}).catch(() => { failed = true; render(); });

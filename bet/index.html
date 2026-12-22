@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Baby Szalma — Place your bet</title>
-<meta name="description" content="Boy or girl? Put your name down and place your bet before the reveal.">
+<title>Baby Szalma — Betting results</title>
+<meta name="description" content="The bets are settled. See who won and who lost.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Montserrat:ital,wght@0,500;0,600;0,800;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/common.css?v=7">
-<link rel="stylesheet" href="../assets/bet.css?v=5">
+<link rel="stylesheet" href="../assets/bet.css?v=6">
 </head>
 <body>
 <main class="card">
@@ -21,55 +21,21 @@
     <div class="blocks" aria-hidden="true">
       <div class="block">B</div><div class="block">A</div><div class="block">B</div><div class="block">Y</div>
     </div>
-    <h1 class="title" id="title"><span class="boy" data-t="boy"></span><span class="or" data-t="or"></span><span class="girl" data-t="girl"></span></h1>
+    <svg class="lamb" data-art="lamb" data-palette="blue" viewBox="0 0 200 190" aria-hidden="true"></svg>
+    <h1 class="title"><span class="boy" data-t="title"></span></h1>
   </header>
-
-  <form class="slip" id="form">
-    <div class="who">
-      <div><label class="field" for="name" data-t="nameLabel"></label>
-        <input id="name" name="name" type="text" maxlength="24" autocomplete="given-name" required></div>
-      <div><label class="field" for="stake" data-t="stakeLabel"></label>
-        <div class="stake"><span aria-hidden="true">£</span><input id="stake" name="stake" type="text" inputmode="numeric" maxlength="4" autocomplete="off" required aria-describedby="payout"></div></div>
-    </div>
-
-    <fieldset>
-      <legend class="field" data-t="betLabel"></legend>
-      <div class="picks">
-        <label class="pick boy">
-          <input type="radio" name="bet" value="boy" required>
-          <svg data-art="lamb" data-palette="blue" viewBox="0 0 200 190" aria-hidden="true"></svg>
-          <span class="what"><span class="word" data-t="boy"></span><span class="odds" id="odds-boy"></span></span>
-        </label>
-        <label class="pick girl">
-          <input type="radio" name="bet" value="girl" required>
-          <svg data-art="lamb" data-palette="pink" viewBox="0 0 200 190" aria-hidden="true"></svg>
-          <span class="what"><span class="word" data-t="girl"></span><span class="odds" id="odds-girl"></span></span>
-        </label>
-      </div>
-    </fieldset>
-
-    <p class="payout" id="payout"></p>
-
-    <button class="place" id="place" data-t="place"></button>
-    <p class="note" id="note" role="status"></p>
-  </form>
-
-  <section class="book">
-    <h2 id="count"></h2>
-    <div class="split" id="split" aria-hidden="true"><i></i></div>
-    <div class="sides">
-      <div class="side boy"><h3><span data-t="boy"></span> <b id="n-boy"></b></h3><ul id="list-boy"></ul></div>
-      <div class="side girl"><h3><span data-t="girl"></span> <b id="n-girl"></b></h3><ul id="list-girl"></ul></div>
-    </div>
+  <p class="pot" id="pot" role="status"></p>
+  <section class="slip win" id="winners" hidden>
+    <h2 data-t="winners"></h2><ul></ul>
   </section>
-  <section class="terms">
-    <h2 data-t="termsTitle"></h2>
-    <ol id="terms"></ol>
+  <section class="slip loss" id="losers" hidden>
+    <h2 data-t="losers"></h2><ul></ul>
   </section>
+  <p class="how" id="how"></p>
   <canvas id="confetti"></canvas>
 </main>
 <script src="../assets/art.js?v=7"></script>
 <script src="../assets/scratch.js?v=7"></script>
-<script src="../assets/bet.js?v=6"></script>
+<script src="../assets/bet.js?v=7"></script>
 </body>
 </html>
