@@ -134,7 +134,10 @@ $('form').addEventListener('submit', async e => {
   load().catch(() => {});
 });
 
-$('form').addEventListener('input', renderPayout);
+$('form').addEventListener('input', () => {
+  if (note && note.bad) { note = null; render(); }   // an old error no longer applies once they edit the form
+  else renderPayout();
+});
 $('lang').addEventListener('click', () => { lang = lang === 'sk' ? 'en' : 'sk'; render(); });
 render();
 load().catch(() => { if (!note) say(t => t.loadFailed, true); });
