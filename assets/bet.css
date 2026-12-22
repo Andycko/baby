@@ -46,8 +46,8 @@ fieldset { border: 0; margin-top: 12px; min-width: 0; }
 #name:focus-visible, #stake:focus-visible, .place:focus-visible, .lang:focus-visible, .pick:has(:focus-visible) { outline: 3px solid #111; outline-offset: 2px; }
 
 .stake { position: relative; }
-.stake #stake { padding-right: 32px; }
-.stake span { position: absolute; right: 12px; top: 0; line-height: 46px; font-weight: 600; font-size: 18px; color: #555; pointer-events: none; }
+.stake #stake { padding-left: 30px; }
+.stake span { position: absolute; left: 13px; top: 0; line-height: 46px; font-weight: 600; font-size: 18px; color: #555; pointer-events: none; }
 .payout { min-height: 1.4em; margin-top: 8px; text-align: center; font-weight: 600; font-size: 14px; line-height: 1.4; color: #444; }
 
 .place {
