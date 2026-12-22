@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baby Szalma — Place your bet</title>
+<meta name="description" content="Boy or girl? Put your name down and place your bet before the reveal.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Montserrat:ital,wght@0,500;0,600;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common.css?v=7">
+<link rel="stylesheet" href="../assets/bet.css?v=1">
+</head>
+<body>
+<main class="card">
+  <button class="lang" id="lang" type="button"></button>
+  <header class="head">
+    <svg class="cloud left" data-art="cloud" data-palette="sky" viewBox="0 0 200 110" aria-hidden="true"></svg>
+    <svg class="cloud right" data-art="cloud" data-palette="rainbow" viewBox="0 0 200 110" aria-hidden="true"></svg>
+    <div class="blocks" aria-hidden="true">
+      <div class="block">B</div><div class="block">A</div><div class="block">B</div><div class="block">Y</div>
+    </div>
+    <h1 class="title" id="title"><span class="boy" data-t="boy"></span><span class="or" data-t="or"></span><span class="girl" data-t="girl"></span></h1>
+  </header>
+
+  <form class="slip" id="form">
+    <label class="field" for="name" data-t="nameLabel"></label>
+    <input id="name" name="name" type="text" maxlength="24" autocomplete="given-name" required>
+
+    <fieldset>
+      <legend class="field" data-t="betLabel"></legend>
+      <div class="picks">
+        <label class="pick boy">
+          <input type="radio" name="bet" value="boy" required>
+          <svg data-art="lamb" data-palette="blue" viewBox="0 0 200 190" aria-hidden="true"></svg>
+          <span class="word" data-t="boy"></span>
+          <span class="odds" id="odds-boy"></span>
+        </label>
+        <label class="pick girl">
+          <input type="radio" name="bet" value="girl" required>
+          <svg data-art="lamb" data-palette="pink" viewBox="0 0 200 190" aria-hidden="true"></svg>
+          <span class="word" data-t="girl"></span>
+          <span class="odds" id="odds-girl"></span>
+        </label>
+      </div>
+    </fieldset>
+
+    <button class="place" id="place" data-t="place"></button>
+    <p class="note" id="note" role="status"></p>
+  </form>
+
+  <section class="book">
+    <h2 id="count"></h2>
+    <div class="split" id="split" aria-hidden="true"><i></i></div>
+    <div class="sides">
+      <div class="side boy"><h3><span data-t="boy"></span> <b id="n-boy"></b></h3><ul id="list-boy"></ul></div>
+      <div class="side girl"><h3><span data-t="girl"></span> <b id="n-girl"></b></h3><ul id="list-girl"></ul></div>
+    </div>
+  </section>
+  <canvas id="confetti"></canvas>
+</main>
+<script src="../assets/art.js?v=7"></script>
+<script src="../assets/scratch.js?v=7"></script>
+<script src="../assets/bet.js?v=1"></script>
+</body>
+</html>
