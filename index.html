@@ -9,9 +9,7 @@
   // Slovak (or Czech) phones get the Slovak card, everyone else English.
   const langs = navigator.languages || [navigator.language || ''];
   const sk = langs.some(l => /^(sk|cs)\b/i.test(l));
-  // Closed until the party: without ?enabled=true, go to the betting page.
-  const enabled = new URLSearchParams(location.search).get('enabled') === 'true';
-  location.replace(enabled ? (sk ? 'sk/' : 'en/') + location.search + location.hash : 'bet/');
+  location.replace((sk ? 'sk/' : 'en/') + location.search + location.hash);
 </script>
 <style>
   body { font-family: system-ui, sans-serif; background: #f9fafb; display: grid; place-items: center; min-height: 100dvh; margin: 0; }

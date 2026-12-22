@@ -4,13 +4,6 @@ PAGE = '''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
 <meta charset="UTF-8">
-<script>
-  // Closed until the party: without ?enabled=true, go to the betting page. Remove this script to open it.
-  if (new URLSearchParams(location.search).get('enabled') !== 'true') {{
-    document.documentElement.style.display = 'none';
-    location.replace('../bet/');
-  }}
-</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
