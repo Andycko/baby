@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Montserrat:ital,wght@0,500;0,600;0,800;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/common.css?v=7">
-<link rel="stylesheet" href="../assets/bet.css?v=2">
+<link rel="stylesheet" href="../assets/bet.css?v=3">
 </head>
 <body>
 <main class="card">
@@ -25,8 +25,12 @@
   </header>
 
   <form class="slip" id="form">
-    <label class="field" for="name" data-t="nameLabel"></label>
-    <input id="name" name="name" type="text" maxlength="24" autocomplete="given-name" required>
+    <div class="who">
+      <div><label class="field" for="name" data-t="nameLabel"></label>
+        <input id="name" name="name" type="text" maxlength="24" autocomplete="given-name" required></div>
+      <div><label class="field" for="stake" data-t="stakeLabel"></label>
+        <div class="stake"><input id="stake" name="stake" type="text" inputmode="numeric" maxlength="4" autocomplete="off" required aria-describedby="payout"><span aria-hidden="true">€</span></div></div>
+    </div>
 
     <fieldset>
       <legend class="field" data-t="betLabel"></legend>
@@ -34,20 +38,16 @@
         <label class="pick boy">
           <input type="radio" name="bet" value="boy" required>
           <svg data-art="lamb" data-palette="blue" viewBox="0 0 200 190" aria-hidden="true"></svg>
-          <span class="word" data-t="boy"></span>
-          <span class="odds" id="odds-boy"></span>
+          <span class="what"><span class="word" data-t="boy"></span><span class="odds" id="odds-boy"></span></span>
         </label>
         <label class="pick girl">
           <input type="radio" name="bet" value="girl" required>
           <svg data-art="lamb" data-palette="pink" viewBox="0 0 200 190" aria-hidden="true"></svg>
-          <span class="word" data-t="girl"></span>
-          <span class="odds" id="odds-girl"></span>
+          <span class="what"><span class="word" data-t="girl"></span><span class="odds" id="odds-girl"></span></span>
         </label>
       </div>
     </fieldset>
 
-    <label class="field stake-label" for="stake" data-t="stakeLabel"></label>
-    <div class="stake"><input id="stake" name="stake" type="text" inputmode="numeric" maxlength="4" autocomplete="off" required aria-describedby="payout"><span aria-hidden="true">€</span></div>
     <p class="payout" id="payout"></p>
 
     <button class="place" id="place" data-t="place"></button>
@@ -66,6 +66,6 @@
 </main>
 <script src="../assets/art.js?v=7"></script>
 <script src="../assets/scratch.js?v=7"></script>
-<script src="../assets/bet.js?v=2"></script>
+<script src="../assets/bet.js?v=3"></script>
 </body>
 </html>
